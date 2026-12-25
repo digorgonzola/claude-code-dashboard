@@ -64,6 +64,7 @@ jobs:
           required-checks: |
             Syntax Check
             Audit workflows
+            semgrep-cloud-platform/scan
           # Absent-after-grace means not-applicable. Matches the action's
           # 90s default; absorbs GitHub's queue latency before ci.yml and
           # zizmor.yml register their check-runs on the head SHA. zizmor.yml
