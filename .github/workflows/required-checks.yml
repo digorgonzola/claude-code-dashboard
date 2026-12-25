@@ -19,6 +19,11 @@ name: Required Checks
 # taken from the event payload. Do NOT add a checkout of the PR head ref and
 # do NOT add any `run:` of PR-supplied code.
 #
+# GitHub blocks pull_request_target by default in public repos. The Actions
+# policy "Allow pull_request_target for the Required Checks gate" (Settings >
+# Actions > Policies) allows it for this file only. Without that policy the
+# gate ends in startup_failure and posts no check, which blocks every PR.
+#
 # Drafts: the gate runs on draft PRs like any other, and every check listed
 # below must too. A draft-gated source job posts `skipped`, which the action
 # counts as a pass, and marking a PR ready creates no new commit to re-run
